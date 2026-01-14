@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h1 class="mb-4">{{ product.name }}</h1>
+                    
+                    <dl class="row">
+                        <dt class="col-sm-3">Description</dt>
+                        <dd class="col-sm-9">{{ product.description }}</dd>
+
+                        <dt class="col-sm-3">Size</dt>
+                        <dd class="col-sm-9">{{ product.size }}</dd>
+                    </dl>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ path('product_index') }}" class="btn btn-outline-secondary">
+                            Back to List
+                        </a>
+                        <div>
+                            <a href="{{ path('product_edit', {'id': product.id}) }}" class="btn btn-warning me-2">
+                                Edit
+                            </a>
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"> 
+                                Delete 
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'product/delete.html.twig' with { product: product } %}
+{% endblock %}
