@@ -16,6 +16,24 @@ class ProductRepository extends ServiceEntityRepository
         parent::__construct($registry, Product::class);
     }
 
+    /**
+     * Search products by name, description, or size
+     *
+     * @param string $searchTerm
+     * @return Product[]
+     */
+    public function search(string $searchTerm): array
+    {
+        return $this->createQueryBuilder('p')
+            ->where('p.name LIKE :searchTerm')
+            ->orWhere('p.description LIKE :searchTerm')
+            ->orWhere('p.size LIKE :searchTerm')
+            ->setParameter('searchTerm', '%' . $searchTerm . '%')
+            ->orderBy('p.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Product[] Returns an array of Product objects
     //     */

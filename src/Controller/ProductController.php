@@ -15,12 +15,20 @@ use Doctrine\ORM\EntityManagerInterface;
 class ProductController extends AbstractController
 {
     #[Route('/products', name: 'product_index')]
-    public function index(ProductRepository $productRepository): Response
+    public function index(Request $request, ProductRepository $productRepository): Response
     {
         
 
+        $searchTerm = $request->query->get('search', '');
+        
+        if (!empty($searchTerm)) {
+            $products = $productRepository->search($searchTerm);
+        } else {
+            $products = $productRepository->findAll();
+        }
+
         return $this->render('product/index.html.twig', [
-            'products' => $productRepository->findAll(),
+            'products' => $products,
         ]);
     }
     #[Route('/products/{id<\d+>}', name: 'product_show')]
